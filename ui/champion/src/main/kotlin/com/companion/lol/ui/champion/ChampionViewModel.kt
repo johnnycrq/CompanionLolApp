@@ -8,9 +8,9 @@ import com.companion.lol.core.model.ChampionId
 import com.companion.lol.core.ui.navigation.Navigator
 import com.companion.lol.domain.usecase.DeleteFavorites
 import com.companion.lol.domain.usecase.ObserveChampion
+import com.companion.lol.domain.usecase.ObserveSettings
 import com.companion.lol.domain.usecase.RefreshChampion
 import com.companion.lol.domain.usecase.UpdateSettings
-import com.companion.lol.domain.usecase.impl.ObserveSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,14 +32,14 @@ constructor(
   private val deleteFavorites: DeleteFavorites,
   private val observeChampions: ObserveChampion,
   private val navigator: Navigator,
-  observeSession: ObserveSettings,
+  observeSettings: ObserveSettings,
 ) : ViewModel() {
   private val refreshState = MutableStateFlow(ChampionRefreshState())
 
   val state: StateFlow<ChampionState> =
     combine(
         flow = observeChampions(),
-        flow2 = observeSession(),
+        flow2 = observeSettings(),
         flow3 = refreshState,
         transform = { champion, settings, refreshState ->
           ChampionState(

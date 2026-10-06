@@ -2,6 +2,7 @@ package com.companion.lol.app
 
 import android.app.Application
 import android.content.Context
+import android.os.Build
 import android.os.StrictMode
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
@@ -36,7 +37,7 @@ class CompanionLolApplication :
           }
           .penaltyDialog()
           .penaltyLog()
-          .build()
+          .build(),
       )
       StrictMode.setVmPolicy(
         StrictMode.VmPolicy.Builder()
@@ -45,8 +46,12 @@ class CompanionLolApplication :
           .detectLeakedRegistrationObjects()
           .detectFileUriExposure()
           .detectCleartextNetwork()
-          .detectContentUriWithoutPermission()
-          .build()
+          .apply {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+              detectContentUriWithoutPermission()
+            }
+          }
+          .build(),
       )
     }
   }

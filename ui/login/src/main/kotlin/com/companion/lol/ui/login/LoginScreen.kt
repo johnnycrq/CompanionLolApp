@@ -34,7 +34,6 @@ import com.companion.lol.core.ui.material3.CompanionAppSurface
 import com.companion.lol.core.ui.modifier.reportSnackBarPosition
 import com.companion.lol.core.ui.tooling.CompanionAppPreview
 import com.companion.lol.core.ui.tooling.CompanionAppPreviewWrapperProvider
-import com.companion.lol.core.ui.tooling.LandscapePreview
 import com.companion.lol.core.ui.window.isLandscape
 
 @Composable
@@ -82,7 +81,10 @@ fun LoginScreen(state: LoginState, onEmailChanged: (String) -> Unit, onLoginClic
           value = state.email,
           onValueChange = onEmailChanged,
           label = {
-            Text("Email Address", color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f))
+            Text(
+              stringResource(R.string.login_email_address),
+              color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
+            )
           },
           modifier = Modifier.padding(horizontal = 32.dp).fillMaxWidth(),
           singleLine = true,
@@ -116,15 +118,7 @@ fun LoginScreen(state: LoginState, onEmailChanged: (String) -> Unit, onLoginClic
 
 @Composable
 @CompanionAppPreview
-@LandscapePreview
 @PreviewWrapper(CompanionAppPreviewWrapperProvider::class)
 private fun LoginPreview() {
-  LoginScreen(state = LoginState(email = ""), onEmailChanged = {}, onLoginClicked = {})
-}
-
-@Composable
-@CompanionAppPreview
-@PreviewWrapper(CompanionAppPreviewWrapperProvider::class)
-private fun LoginPreview2() {
   LoginScreen(state = LoginState(), onEmailChanged = {}, onLoginClicked = {})
 }

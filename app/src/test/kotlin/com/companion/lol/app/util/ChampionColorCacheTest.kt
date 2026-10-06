@@ -31,7 +31,7 @@ class ChampionColorCacheTest {
     }
 
   private fun TestScope.createCache(
-    extractColor: (Image) -> Result<Color> = { Result.success(blueColor) }
+    extractColor: (Image) -> Result<Color> = { Result.success(blueColor) },
   ) =
     ChampionColorCacheImpl(
       scope = backgroundScope,

@@ -37,14 +37,13 @@ class SnackBarPositionReporter(private val backStack: BackStack) {
     }
   }
 
-  val translationY =
-    snapshotFlow {
-        val current = backStack.current
-        val keyId = ScreenKey.id(current::class)
-        positions[keyId]?.toFloat()
-      }
-      .filterNotNull()
-      .map { -it }
+  val translationY = snapshotFlow {
+    val current = backStack.current
+    val keyId = ScreenKey.id(current::class)
+    positions[keyId]?.toFloat()
+  }
+    .filterNotNull()
+    .map { -it }
 }
 
 val LocalSnackBarPositionReporter = staticCompositionLocalOf<SnackBarPositionReporter?> { null }
@@ -57,7 +56,7 @@ enum class SnackBarPosition {
 
 @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
 inline fun <reified S : ScreenKey> Modifier.reportSnackBarPosition(
-  position: SnackBarPosition = SnackBarPosition.TOP
+  position: SnackBarPosition = SnackBarPosition.TOP,
 ): Modifier = reportSnackBarPosition(position = position, screenId = ScreenKey.id<S>())
 
 @Suppress("NULLABILITY_MISMATCH_BASED_ON_JAVA_ANNOTATIONS")
