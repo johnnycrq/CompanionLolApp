@@ -16,6 +16,7 @@ import com.companion.lol.ui.champion.ChampionKey
 import com.companion.lol.ui.login.LoginKey
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -44,6 +45,11 @@ constructor(
       defaultColor = Gold1,
     )
 
+  private val isLoggedInFlow: Flow<Boolean> =
+    observeLoggedInEmailAddress()
+      .map { it != null }
+      .distinctUntilChanged()
+
   init {
     backStack.attachSaver(
       savedStateHandle = savedStateHandle,
@@ -52,9 +58,7 @@ constructor(
     )
 
     viewModelScope.launch {
-      observeLoggedInEmailAddress()
-        .map { it != null }
-        .distinctUntilChanged()
+      isLoggedInFlow
         .collectLatest { isLoggedIn ->
           // at this point the backstack could have been
           // potentially restored from saved state after process death
