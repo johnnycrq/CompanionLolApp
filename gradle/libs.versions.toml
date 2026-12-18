@@ -11,7 +11,7 @@ targetSdk = "36"
 detekt = "1.23.8"
 junit = "4.13.2"
 
-androidx-activity-compose = "1.13.1"
+androidx-activity-compose = "1.13.0"
 androidx-compose-animation-core = "1.12.1"
 androidx-compose-bom = "2026.09.00"
 androidx-compose-runtime-annotation = "1.12.1"
