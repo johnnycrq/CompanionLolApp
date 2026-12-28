@@ -8,14 +8,15 @@ import com.companion.lol.core.ui.tooling.CompanionAppPreview
 @Composable
 @CompanionAppPreview
 private fun LoginPreview(
-    @PreviewParameter(LoginParameterProvider::class) loginState: LoginState
+  @PreviewParameter(LoginParameterProvider::class) loginState: LoginState,
 ) {
-    LoginScreen(state = loginState, onEmailChanged = {}, onLoginClicked = {})
+  LoginScreen(state = loginState, onEmailChanged = {}, onLoginClicked = {})
 }
 
 class LoginParameterProvider : PreviewParameterProvider<LoginState> {
-    override val values = sequenceOf(
-        LoginState(),
-        LoginState(email = "invalidEmail"),
+  override val values =
+    sequenceOf(
+      LoginState(),
+      LoginState(email = "invalidEmail"),
     )
 }

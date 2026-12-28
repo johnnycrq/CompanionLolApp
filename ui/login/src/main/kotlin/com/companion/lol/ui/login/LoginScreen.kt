@@ -21,7 +21,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -32,7 +31,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.companion.lol.core.ui.material3.CompanionAppSurface
 import com.companion.lol.core.ui.modifier.reportSnackBarPosition
-import com.companion.lol.core.ui.tooling.CompanionAppPreview
 import com.companion.lol.core.ui.window.isLandscape
 
 @Composable
@@ -104,7 +102,7 @@ fun LoginScreen(state: LoginState, onEmailChanged: (String) -> Unit, onLoginClic
               unfocusedLabelColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
               focusedContainerColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
               unfocusedContainerColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
-              errorBorderColor = MaterialTheme.colorScheme.error
+              errorBorderColor = MaterialTheme.colorScheme.error,
             ),
           keyboardOptions =
             KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Done),

@@ -46,9 +46,7 @@ constructor(
     )
 
   private val isLoggedInFlow: Flow<Boolean> =
-    observeLoggedInEmailAddress()
-      .map { it != null }
-      .distinctUntilChanged()
+    observeLoggedInEmailAddress().map { it != null }.distinctUntilChanged()
 
   init {
     backStack.attachSaver(
@@ -58,27 +56,26 @@ constructor(
     )
 
     viewModelScope.launch {
-      isLoggedInFlow
-        .collectLatest { isLoggedIn ->
-          // at this point the backstack could have been
-          // potentially restored from saved state after process death
-          val currentHistory = backStack.history
-          if (!isLoggedIn) {
-            // if we are logged out we rewrite the history.
-            // we drop private screens and ensure we don't stay on Initial
-            backStack.setHistory(
-              currentHistory
-                .dropLastWhile { it.requiresAuth() }
-                .filterNot { it is EntryScreenKey }
-                .ifEmpty { listOf(LoginKey) },
-            )
-          } else {
-            // if we are logged in and on a public-only stack, go to main content
-            if (currentHistory.none { it.requiresAuth() }) {
-              backStack.setHistory(ChampionKey)
-            }
+      isLoggedInFlow.collectLatest { isLoggedIn ->
+        // at this point the backstack could have been
+        // potentially restored from saved state after process death
+        val currentHistory = backStack.history
+        if (!isLoggedIn) {
+          // if we are logged out we rewrite the history.
+          // we drop private screens and ensure we don't stay on Initial
+          backStack.setHistory(
+            currentHistory
+              .dropLastWhile { it.requiresAuth() }
+              .filterNot { it is EntryScreenKey }
+              .ifEmpty { listOf(LoginKey) },
+          )
+        } else {
+          // if we are logged in and on a public-only stack, go to main content
+          if (currentHistory.none { it.requiresAuth() }) {
+            backStack.setHistory(ChampionKey)
           }
         }
+      }
     }
   }
 }

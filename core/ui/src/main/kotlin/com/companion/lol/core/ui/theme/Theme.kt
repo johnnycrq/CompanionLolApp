@@ -20,7 +20,7 @@ private val LightColorScheme =
     surfaceVariant = GreyCool,
     onSurfaceVariant = Gold2,
     outline = Gold4,
-    error = Color.Red
+    error = Color.Red,
   )
 
 // TODO
