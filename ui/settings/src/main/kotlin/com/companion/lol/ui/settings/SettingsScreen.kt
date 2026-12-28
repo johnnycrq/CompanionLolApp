@@ -35,7 +35,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.companion.lol.core.ui.modifier.reportSnackBarPosition
 import com.companion.lol.core.ui.tooling.CompanionAppPreviewWrapperProvider
-import com.companion.lol.core.ui.tooling.LandscapePreview
 import com.companion.lol.core.ui.window.isLandscape
 
 private val rowShape = RoundedCornerShape(12.dp)
@@ -148,7 +147,6 @@ private fun AutoSyncToggle(autoSyncChecked: Boolean, onAutoSyncChanged: (Boolean
 }
 
 @Composable
-@LandscapePreview
 @Preview
 @PreviewWrapper(CompanionAppPreviewWrapperProvider::class)
 private fun SettingsPreview() {

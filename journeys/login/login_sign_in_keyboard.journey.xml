@@ -1,0 +1,12 @@
+<journey name="Login - sign in with keyboard Done">
+   <description>
+      A valid email signs the user in through the keyboard Done key.
+      Precondition: the app is signed out and open on the login screen.
+   </description>
+   <actions>
+      <action>Tap the "Email Address" field</action>
+      <action>Type "summoner@example.com"</action>
+      <action>Press the Done key on the keyboard</action>
+      <action>Verify that the "Champions" screen is shown</action>
+   </actions>
+</journey>

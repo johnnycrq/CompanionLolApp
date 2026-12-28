@@ -1,0 +1,16 @@
+<journey name="Login - email validation">
+   <description xml:space="preserve">Continue is enabled only for a valid email, and the keyboard Done key does not submit an invalid one.
+Precondition: the app is signed out and open on the login screen.</description>
+   <actions>
+      <action>Verify that "Welcome", "Sign in to your account" and the "Email Address" field are visible, and that the "Continue" button is disabled</action>
+      <action>Tap the "Email Address" field</action>
+      <action>Type "summoner"</action>
+      <action>Verify that the "Continue" button is disabled</action>
+      <action>Press the Done key on the keyboard</action>
+      <action>Verify that the app is still on the login screen</action>
+      <action>Type "@example.com" at the end of the "Email Address" field</action>
+      <action>Verify that the "Continue" button is enabled</action>
+      <action>Delete the last 4 characters of the "Email Address" field</action>
+      <action>Verify that the "Email Address" field contains "summoner@example" and the "Continue" button is disabled</action>
+   </actions>
+</journey>

@@ -1,0 +1,15 @@
+<journey name="Login - rotation keeps state">
+   <description>
+      The typed email and the Continue button state survive rotating to landscape and back.
+      Precondition: the app is signed out, open on the login screen, and the device is in portrait.
+   </description>
+   <actions>
+      <action>Tap the "Email Address" field</action>
+      <action>Type "summoner@example.com"</action>
+      <action>Verify that the "Continue" button is enabled</action>
+      <action>Rotate the device to landscape</action>
+      <action>Verify that the app is on the login screen, the "Email Address" field contains "summoner@example.com" and the "Continue" button is enabled</action>
+      <action>Rotate the device to portrait</action>
+      <action>Verify that the app is on the login screen, the "Email Address" field contains "summoner@example.com" and the "Continue" button is enabled</action>
+   </actions>
+</journey>

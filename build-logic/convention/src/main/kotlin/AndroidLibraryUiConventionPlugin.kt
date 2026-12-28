@@ -19,7 +19,11 @@ class AndroidLibraryUiConventionPlugin : Plugin<Project> {
             val libs = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
             extensions.configure<LibraryExtension> {
-                compileSdk = libs.findVersion("compileSdk").get().requiredVersion.toInt()
+                compileSdk {
+                    version = release(libs.findVersion("compileSdk").get().requiredVersion.toInt()) {
+                        minorApiLevel = libs.findVersion("compileSdkMinor").get().requiredVersion.toInt()
+                    }
+                }
 
                 defaultConfig {
                     minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()
@@ -52,6 +56,7 @@ class AndroidLibraryUiConventionPlugin : Plugin<Project> {
                 add("implementation", libs.findLibrary("dagger.hilt.android").get())
                 add("implementation", libs.findLibrary("androidx.hilt.navigation.compose").get())
                 add("implementation", libs.findLibrary("androidx.compose.ui.tooling.preview").get())
+                add("debugImplementation", libs.findLibrary("androidx.compose.ui.tooling").get())
 
                 add("ksp", libs.findLibrary("dagger.hilt.compiler").get())
 

@@ -3,9 +3,8 @@ package com.companion.lol.storage.impl.model.model
 import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.UtcOffset
-import kotlinx.datetime.offsetAt
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 
@@ -21,7 +20,7 @@ data class OffsetDateTime(val dateTime: LocalDateTime, val offset: UtcOffset) {
   companion object {
     fun now(): OffsetDateTime {
       val instant = Clock.System.now()
-      val timeZone = TimeZone.currentSystemDefault()
+      val timeZone = TimeZoneContext.System.currentTimeZone()
 
       return OffsetDateTime(
         dateTime = instant.toLocalDateTime(timeZone),

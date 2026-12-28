@@ -1,0 +1,13 @@
+<journey name="Login - sign in with Continue button">
+   <description>
+      A valid email signs the user in through the Continue button.
+      Precondition: the app is signed out and open on the login screen.
+   </description>
+   <actions>
+      <action>Tap the "Email Address" field</action>
+      <action>Type "summoner@example.com"</action>
+      <action>Verify that the "Continue" button is visible above the keyboard and is enabled</action>
+      <action>Tap the "Continue" button</action>
+      <action>Verify that the "Champions" screen is shown</action>
+   </actions>
+</journey>
