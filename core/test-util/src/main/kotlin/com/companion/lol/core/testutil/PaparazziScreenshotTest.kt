@@ -17,7 +17,12 @@ import org.junit.Test
  * @param S the UI state rendered by [Content].
  */
 abstract class PaparazziScreenshotTest<S>(
-  private val device: DeviceConfig = DeviceConfig.PIXEL_5,
+  private val portraitDevice: DeviceConfig = DeviceConfig.PIXEL_5,
+  private val landscapeDevice: DeviceConfig = portraitDevice.copy(
+    screenWidth = portraitDevice.screenHeight,
+    screenHeight = portraitDevice.screenWidth,
+    orientation = ScreenOrientation.LANDSCAPE,
+  ),
 ) {
 
   /** Set by the `recordPaparazzi` Gradle tasks. */
@@ -30,10 +35,10 @@ abstract class PaparazziScreenshotTest<S>(
   @get:Rule
   val paparazzi =
     if (isRecording) {
-      Paparazzi(deviceConfig = device)
+      Paparazzi(deviceConfig = portraitDevice)
     } else {
       Paparazzi(
-        deviceConfig = device,
+        deviceConfig = portraitDevice,
         snapshotHandler = SnapshotVerifier(detectMaxPercentDifferenceDefault()),
       )
     }
@@ -55,12 +60,7 @@ abstract class PaparazziScreenshotTest<S>(
   @Test
   fun landscape() {
     paparazzi.unsafeUpdateConfig(
-      deviceConfig =
-        device.copy(
-          screenWidth = device.screenHeight,
-          screenHeight = device.screenWidth,
-          orientation = ScreenOrientation.LANDSCAPE,
-        ),
+      deviceConfig = landscapeDevice
     )
     snapshotAllStates("landscape")
   }
