@@ -18,11 +18,12 @@ import org.junit.Test
  */
 abstract class PaparazziScreenshotTest<S>(
   private val portraitDevice: DeviceConfig = DeviceConfig.PIXEL_5,
-  private val landscapeDevice: DeviceConfig = portraitDevice.copy(
-    screenWidth = portraitDevice.screenHeight,
-    screenHeight = portraitDevice.screenWidth,
-    orientation = ScreenOrientation.LANDSCAPE,
-  ),
+  private val landscapeDevice: DeviceConfig =
+    portraitDevice.copy(
+      screenWidth = portraitDevice.screenHeight,
+      screenHeight = portraitDevice.screenWidth,
+      orientation = ScreenOrientation.LANDSCAPE,
+    ),
 ) {
 
   /** Set by the `recordPaparazzi` Gradle tasks. */
@@ -60,7 +61,7 @@ abstract class PaparazziScreenshotTest<S>(
   @Test
   fun landscape() {
     paparazzi.unsafeUpdateConfig(
-      deviceConfig = landscapeDevice
+      deviceConfig = landscapeDevice,
     )
     snapshotAllStates("landscape")
   }
