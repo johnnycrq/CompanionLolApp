@@ -18,5 +18,6 @@ class LoginParameterProvider : PreviewParameterProvider<LoginState> {
     sequenceOf(
       LoginState(),
       LoginState(email = "invalidEmail"),
+      LoginState(email = "user@example.com"),
     )
 }

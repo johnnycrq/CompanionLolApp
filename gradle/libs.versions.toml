@@ -48,6 +48,7 @@ spotless = "8.12.0"
 stability-analyzer = "0.16.0"
 
 commons-validator = "1.11.0"
+paparazzi = "2.0.0-alpha06"
 
 [libraries]
 
@@ -99,6 +100,7 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 kotlinx-coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "kotlinx-coroutines" }
 
 commons-validator = { group = "commons-validator", name = "commons-validator" , version.ref = "commons-validator"}
+paparazzi = { module = "app.cash.paparazzi:paparazzi", version.ref = "paparazzi" }
 
 #TESTING
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -128,3 +130,4 @@ io-sqldelight = { id = "app.cash.sqldelight", version.ref = "io-sqldelight" }
 detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 stability-analyzer = { id = "com.github.skydoves.compose.stability.analyzer", version.ref = "stability-analyzer" }
+paparazzi = { id = "app.cash.paparazzi", version.ref = "paparazzi" }
