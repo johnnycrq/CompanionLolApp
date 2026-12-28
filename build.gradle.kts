@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.dagger.hilt.android) apply false
     alias(libs.plugins.kotlinx.serialization) apply false
     alias(libs.plugins.stability.analyzer) apply false
+    alias(libs.plugins.paparazzi) apply false
 }
 
 subprojects {
