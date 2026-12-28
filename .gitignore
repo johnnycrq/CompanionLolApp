@@ -32,3 +32,8 @@ local.properties
 /.kotlin/
 /core/ui/build/
 /build-logic/convention/build/
+/data/build/spotless/
+/core/build/spotless/
+/data/storage/build/spotless/
+/ui/build/spotless/*
+/plan/
