@@ -2,5 +2,6 @@
     <string name="login_continue">Continue</string>
     <string name="login_welcome">Welcome</string>
     <string name="login_email_address">Email Address</string>
+    <string name="login_invalid_email">Invalid Email Address</string>
     <string name="login_sign_in">Sign in to your account</string>
 </resources>

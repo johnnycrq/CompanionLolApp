@@ -4,14 +4,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.tooling.preview.AndroidUiModes.UI_MODE_NIGHT_YES
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.tooling.preview.PreviewWrapperProvider
 import com.companion.lol.core.ui.theme.CompanionAppTheme
 import kotlinx.coroutines.awaitCancellation
 
 @Preview
-@Preview(uiMode = UI_MODE_NIGHT_YES)
+//@Preview(uiMode = UI_MODE_NIGHT_YES)
 @Preview(name = "Landscape", widthDp = 800, heightDp = 400)
-@Preview(name = "Landscape", widthDp = 800, heightDp = 400, uiMode = UI_MODE_NIGHT_YES)
+//@Preview(name = "Landscape", widthDp = 800, heightDp = 400, uiMode = UI_MODE_NIGHT_YES)
+@PreviewWrapper(CompanionAppPreviewWrapperProvider::class)
 annotation class CompanionAppPreview
 
 class CompanionAppPreviewWrapperProvider : PreviewWrapperProvider {

@@ -21,19 +21,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.PreviewWrapper
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.companion.lol.core.ui.material3.CompanionAppSurface
 import com.companion.lol.core.ui.modifier.reportSnackBarPosition
 import com.companion.lol.core.ui.tooling.CompanionAppPreview
-import com.companion.lol.core.ui.tooling.CompanionAppPreviewWrapperProvider
 import com.companion.lol.core.ui.window.isLandscape
 
 @Composable
@@ -77,6 +76,8 @@ fun LoginScreen(state: LoginState, onEmailChanged: (String) -> Unit, onLoginClic
 
         Spacer(modifier = Modifier.height(48.dp))
 
+        val isError = !state.isEmailValid && state.email.isNotEmpty()
+
         OutlinedTextField(
           value = state.email,
           onValueChange = onEmailChanged,
@@ -89,11 +90,21 @@ fun LoginScreen(state: LoginState, onEmailChanged: (String) -> Unit, onLoginClic
           modifier = Modifier.padding(horizontal = 32.dp).fillMaxWidth(),
           singleLine = true,
           shape = RoundedCornerShape(16.dp),
+          isError = isError,
+          supportingText = {
+            if (isError) {
+              Text(
+                text = stringResource(R.string.login_invalid_email),
+                color = MaterialTheme.colorScheme.error,
+              )
+            }
+          },
           colors =
             OutlinedTextFieldDefaults.colors(
               unfocusedLabelColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
               focusedContainerColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
               unfocusedContainerColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.1f),
+              errorBorderColor = MaterialTheme.colorScheme.error
             ),
           keyboardOptions =
             KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Done),
@@ -114,11 +125,4 @@ fun LoginScreen(state: LoginState, onEmailChanged: (String) -> Unit, onLoginClic
       }
     }
   }
-}
-
-@Composable
-@CompanionAppPreview
-@PreviewWrapper(CompanionAppPreviewWrapperProvider::class)
-private fun LoginPreview() {
-  LoginScreen(state = LoginState(), onEmailChanged = {}, onLoginClicked = {})
 }

@@ -3,6 +3,7 @@ package com.companion.lol.core.ui.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
 private val LightColorScheme =
   darkColorScheme(
@@ -19,6 +20,7 @@ private val LightColorScheme =
     surfaceVariant = GreyCool,
     onSurfaceVariant = Gold2,
     outline = Gold4,
+    error = Color.Red
   )
 
 // TODO
