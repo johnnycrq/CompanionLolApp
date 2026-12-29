@@ -7,8 +7,8 @@ import com.companion.lol.core.ui.tooling.CompanionAppPreview
 
 @Composable
 @CompanionAppPreview
-private fun SettingsPreview(
-  @PreviewParameter(SettingsParameterProvider::class) state: SettingsState,
+fun SettingsPreview(
+  @PreviewParameter(SettingsParameterProvider::class) state: SettingsState?,
 ) {
   SettingsScreen(
     state = state,

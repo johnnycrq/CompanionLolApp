@@ -16,6 +16,6 @@ class LoginScreensKtTest : PaparazziScreenshotTest<LoginState>() {
 
   @Composable
   override fun Content(state: LoginState) {
-    LoginScreen(state = state, onEmailChanged = {}, onLoginClicked = {})
+    LoginPreview(state = state)
   }
 }

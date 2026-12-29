@@ -16,6 +16,6 @@ class SettingsScreensKtTest : PaparazziScreenshotTest<SettingsState?>() {
 
   @Composable
   override fun Content(state: SettingsState?) {
-    SettingsScreen(state = state, onAutoSyncChanged = {}, onLogoutClicked = {})
+    SettingsPreview(state = state)
   }
 }
