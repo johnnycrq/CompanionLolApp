@@ -13,4 +13,5 @@ dependencies {
   implementation(project(":core:model"))
   implementation(libs.androidx.compose.material.icons.extended)
   testImplementation(libs.junit)
+  testImplementation(libs.mockk)
 }

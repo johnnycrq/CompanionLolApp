@@ -8,4 +8,7 @@ android {
 
 dependencies {
   implementation(project(":core:io"))
+
+  testImplementation(project(":core:test-util"))
+  testImplementation(libs.mockk)
 }

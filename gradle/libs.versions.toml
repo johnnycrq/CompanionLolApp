@@ -11,6 +11,7 @@ targetSdk = "37"
 
 detekt = "1.23.8"
 junit = "4.13.2"
+mockk = "1.14.13"
 
 androidx-activity-compose = "1.13.1"
 androidx-compose-animation-core = "1.13.1"
@@ -104,6 +105,7 @@ paparazzi = { module = "app.cash.paparazzi:paparazzi", version.ref = "paparazzi"
 
 #TESTING
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 
 io-sqldelight-sqlite = { module = "app.cash.sqldelight:sqlite-driver", version.ref = "io-sqldelight" }
 

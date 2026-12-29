@@ -5,7 +5,7 @@ description: Project conventions for running journey tests with the Android CLI 
 
 # Android CLI journeys in this project
 
-Use this together with the `android-cli` skill, which explains how to drive the
+Use this together with the `android-cli-journeys` skill, which explains how to drive the
 device and evaluate a journey. This skill only defines where files go.
 
 ## Folder layout
@@ -32,10 +32,10 @@ For example, `journeys/login/login_rotation.journey.xml` reports to
    every `*.journey.xml` file directly inside that folder.
 2. Create `journeys/<featureName>/result/` and
    `journeys/<featureName>/screenshots/` if they do not exist.
-3. Evaluate the journey as described in the `android-cli` skill.
+3. Evaluate the journey as described in the `android-cli-journeys` skill.
 4. Write the Markdown summary to
    `journeys/<featureName>/result/<journey_name>.result.md`, using the report
-   format from the `android-cli` skill. Write it whether the journey passes or
+   format from the `android-cli-journeys` skill. Write it whether the journey passes or
    fails.
 5. Save screenshots in `journeys/<featureName>/screenshots/`, next to
    `result/`, not inside it. Save any other evidence in `result/`. Link to them

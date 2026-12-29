@@ -7,6 +7,7 @@ import com.companion.lol.core.io.flow.persistedFlow
 import com.companion.lol.domain.usecase.UpdateSession
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
@@ -18,6 +19,8 @@ constructor(private val updateSession: UpdateSession, savedStateHandle: SavedSta
   val state: StateFlow<LoginState>
     field = savedStateHandle.persistedFlow(key = "LoginState", LoginState())
 
+  private var loginJob: Job? = null
+
   fun onEmailChanged(newEmail: String) {
     state.update { it.copy(email = newEmail.trim()) }
   }
@@ -25,8 +28,15 @@ constructor(private val updateSession: UpdateSession, savedStateHandle: SavedSta
   fun onLoginClicked() {
     val currentState = this.state.value
     // fail-safe
-    if (!currentState.isEmailValid) return
+    if (
+      !currentState.isEmailValid
+      // updateSession never fail. so this is fine
+      || loginJob != null
+    )
+      return
 
-    viewModelScope.launch { updateSession(emailAddress = currentState.email, autoSync = false) }
+    loginJob = viewModelScope.launch {
+      updateSession(emailAddress = currentState.email, autoSync = false)
+    }
   }
 }

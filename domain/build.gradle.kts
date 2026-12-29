@@ -10,10 +10,6 @@ android {
         minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
       }
     }
-
-    testFixtures {
-        enable = true
-    }
 }
 
 dependencies {
@@ -26,7 +22,4 @@ dependencies {
     ksp(libs.dagger.hilt.compiler)
 
     compileOnly(libs.androidx.compose.runtime.annotation)
-
-    testFixturesImplementation(project(":core:model"))
-    testFixturesImplementation(libs.kotlinx.coroutines)
 }

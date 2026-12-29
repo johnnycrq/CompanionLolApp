@@ -12,4 +12,5 @@ dependencies {
   implementation(libs.commons.validator)
 
   testImplementation(project(":core:test-util"))
+  testImplementation(libs.mockk)
 }

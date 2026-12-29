@@ -22,7 +22,6 @@ class MutablePersistedStateFlow<T>(
   }
 }
 
-@Suppress("AssignedValueIsNeverRead")
 inline fun <reified T> SavedStateHandle.persistedFlow(
   key: String,
   initialValue: T,

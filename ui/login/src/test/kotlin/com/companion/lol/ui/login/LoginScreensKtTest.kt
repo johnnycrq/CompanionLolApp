@@ -3,7 +3,7 @@ package com.companion.lol.ui.login
 import androidx.compose.runtime.Composable
 import com.companion.lol.core.testutil.PaparazziScreenshotTest
 
-class LoginScreenshotTest : PaparazziScreenshotTest<LoginState>() {
+class LoginScreensKtTest : PaparazziScreenshotTest<LoginState>() {
 
   override val states = LoginParameterProvider().values
 

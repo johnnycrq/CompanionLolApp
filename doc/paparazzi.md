@@ -64,7 +64,7 @@ A subclass provides three things:
 
 ## Example: the login screen
 
-`ui/login/src/test/kotlin/com/companion/lol/ui/login/LoginScreenshotTest.kt`
+`../ui/login/src/test/kotlin/com/companion/lol/ui/login/LoginScreensKtTest.kt`
 
 ```kotlin
 class LoginScreenshotTest : PaparazziScreenshotTest<LoginState>() {
