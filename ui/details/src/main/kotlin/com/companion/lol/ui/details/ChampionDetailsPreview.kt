@@ -121,7 +121,7 @@ class ChampionDetailsParameterProvider : PreviewParameterProvider<ChampionDetail
             details =
               details.copy(
                 lore = List(6) { details.lore }.joinToString("\n\n"),
-                tags = ChampionTag.entries,
+                tags = ChampionTag.entries.take(3),
               ),
           ),
         skinName = "Elderwood Bard of the Extremely Long Skin Name Collection",

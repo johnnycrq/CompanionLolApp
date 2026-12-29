@@ -44,6 +44,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow.Companion.Ellipsis
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -118,14 +119,10 @@ fun ChampionDetailsScreen(
             )
           }
 
-          Spacer(modifier = Modifier.height(16.dp))
-
           TitleHeader(
-            modifier = Modifier.padding(bottom = 8.dp, top = 16.dp, start = 16.dp),
+            modifier = Modifier.padding(bottom = 8.dp, top = 0.dp, start = 16.dp),
             label = stringResource(id = R.string.champion_details_lore),
           )
-
-          Spacer(modifier = Modifier.height(16.dp))
 
           Text(
             modifier = Modifier.padding(horizontal = 16.dp),
@@ -235,7 +232,12 @@ private fun ImageHeader(
         modifier = Modifier.height(IntrinsicSize.Max),
         verticalAlignment = Alignment.CenterVertically,
       ) {
-        Text(text = championName, style = MaterialTheme.typography.displaySmall)
+        Text(
+          text = championName,
+          style = MaterialTheme.typography.displaySmall,
+          maxLines = 1,
+          overflow = Ellipsis,
+        )
 
         if (!loaded) {
           Spacer(modifier = Modifier.width(16.dp))
@@ -251,12 +253,16 @@ private fun ImageHeader(
       Text(
         text = championTitle,
         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Light),
+        maxLines = 1,
+        overflow = Ellipsis,
       )
 
       Text(
         modifier = Modifier.padding(top = 4.dp),
         text = rememberLabeledString(skinsProvider.image?.skinName),
         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Light),
+        maxLines = 1,
+        overflow = Ellipsis,
       )
     }
   }
