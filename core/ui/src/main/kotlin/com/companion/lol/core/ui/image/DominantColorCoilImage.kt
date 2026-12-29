@@ -45,7 +45,7 @@ fun DominantColorCoilImage(
       rememberAsyncImagePainter(
         model =
           ImageRequest.Builder(context)
-            .data(image.imageUrl)
+            .data(image.data)
             .transformations(
               DominantColorTransformation(
                 championId = championId,

@@ -4,9 +4,20 @@ import androidx.compose.runtime.Immutable
 
 @Immutable
 interface DdragonImage {
-  val imageUrl: String
+  val data: Any
 
-  @Immutable data class Square(override val imageUrl: String) : DdragonImage
+  @Immutable
+  data class Square(val imageUrl: String) : DdragonImage {
+    override val data: Any = imageUrl
+  }
 
-  @Immutable data class Skin(val skinName: String, override val imageUrl: String) : DdragonImage
+  @Immutable
+  data class Skin(val skinName: String, val imageUrl: String) : DdragonImage {
+    override val data: Any = imageUrl
+  }
+
+  @Immutable
+  data class Drawable(val imageRes: Int) : DdragonImage {
+    override val data: Any = imageRes
+  }
 }

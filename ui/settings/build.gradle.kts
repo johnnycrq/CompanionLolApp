@@ -1,5 +1,6 @@
 plugins {
   id("companion.android.library.ui")
+  alias(libs.plugins.paparazzi)
 }
 
 android {

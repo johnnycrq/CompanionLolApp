@@ -8,9 +8,9 @@ import com.companion.lol.core.ui.tooling.CompanionAppPreview
 @Composable
 @CompanionAppPreview
 private fun LoginPreview(
-  @PreviewParameter(LoginParameterProvider::class) loginState: LoginState,
+  @PreviewParameter(LoginParameterProvider::class) state: LoginState,
 ) {
-  LoginScreen(state = loginState, onEmailChanged = {}, onLoginClicked = {})
+  LoginScreen(state = state, onEmailChanged = {}, onLoginClicked = {})
 }
 
 class LoginParameterProvider : PreviewParameterProvider<LoginState> {
