@@ -2,17 +2,15 @@ package com.companion.lol.ui.champion
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import coil3.Image
 import com.companion.lol.core.model.ChampionId
 import com.companion.lol.core.model.DdragonImage
 import com.companion.lol.core.model.GridSize
 import com.companion.lol.core.model.PartyType
 import com.companion.lol.core.model.SortOrder
-import com.companion.lol.core.ui.ChampionColorCache
-import com.companion.lol.core.ui.LocalChampionColorCache
+import com.companion.lol.core.ui.preview.championColorCacheForPreview
+import com.companion.lol.core.ui.preview.coilImageHandlerForPreview
 import com.companion.lol.core.ui.tooling.CompanionAppPreview
 import com.companion.lol.domain.model.Champion
 
@@ -21,7 +19,15 @@ import com.companion.lol.domain.model.Champion
 fun ChampionPreview(
   @PreviewParameter(ChampionParameterProvider::class) state: ChampionState,
 ) {
-  CompositionLocalProvider(LocalChampionColorCache provides championColorCache) {
+
+  val coilImageHandler =
+    coilImageHandlerForPreview(
+      R.drawable.sample_square_champion,
+    )
+
+  val championColorCache = championColorCacheForPreview()
+
+  CompositionLocalProvider(coilImageHandler, championColorCache) {
     ChampionListScreen(
       state = state,
       onCardClick = {},
@@ -34,53 +40,35 @@ fun ChampionPreview(
   }
 }
 
-private val championColorCache =
-  object : ChampionColorCache {
-    override val defaultColor = Color(0xFF1E2A38)
-
-    override fun getColor(id: ChampionId): Color = defaultColor
-
-    override fun isDefaultColor(id: ChampionId): Boolean = true
-
-    override fun putColor(id: ChampionId, color: Color) = Unit
-
-    override fun extractColor(input: Image, championId: ChampionId) = Unit
-  }
-
 class ChampionParameterProvider : PreviewParameterProvider<ChampionState> {
-  private val champions = buildList {
-    repeat(5) {
-      addAll(
-        listOf(
-          "Bard" to R.drawable.bard,
-          "Akshan" to R.drawable.akshan,
-          "Amumu" to R.drawable.amumu,
-          "Annie" to R.drawable.annie,
-          "Aphelios" to R.drawable.aphelios,
-          "Aurora" to R.drawable.aurora,
-          "Bel'Veth" to R.drawable.belveth,
-          "Brand" to R.drawable.brand,
-          "Braum" to R.drawable.braum,
-          "Briar" to R.drawable.briar,
-          "Caitlyn" to R.drawable.caitlyn,
-          "Camille" to R.drawable.camille,
-          "Cassiopeia" to R.drawable.cassiopeia,
-          "Cho'Gath" to R.drawable.chogath,
-        ),
+  private val champions =
+    listOf(
+        "Bard",
+        "Akshan",
+        "Amumu",
+        "Annie",
+        "Aphelios",
+        "Aurora",
+        "Bel'Veth",
+        "Brand",
+        "Braum",
+        "Briar",
+        "Caitlyn",
+        "Camille",
+        "Cassiopeia",
+        "Cho'Gath",
       )
-    }
-  }
-    .mapIndexed { index, [name, imageRes] ->
-      Champion(
-        id = ChampionId(index),
-        name = name,
-        keyName = name,
-        title = "",
-        squareImage = DdragonImage.Drawable(imageRes),
-        partyType = PartyType.NONE,
-        isFavorite = false,
-      )
-    }
+      .mapIndexed { index, name ->
+        Champion(
+          id = ChampionId(index),
+          name = name,
+          keyName = name,
+          title = "",
+          squareImage = DdragonImage.Square(imageUrl = ""),
+          partyType = PartyType.NONE,
+          isFavorite = false,
+        )
+      }
 
   private val idle = ChampionRefreshState(refreshing = false)
 

@@ -67,12 +67,10 @@ fun ChampionDetailsScreen(championId: ChampionId) {
   val state by viewModel.state.collectAsStateWithLifecycle()
   val championSkinsProvider =
     rememberChampionSkinProvider(championId = championId, skins = state.details?.skins)
-  val championColorCache = LocalChampionColorCache.current
 
   ChampionDetailsScreen(
     state = state,
     skinsProvider = championSkinsProvider,
-    championColorCache = championColorCache,
     onFavoritesClicked = viewModel::onFavoritesClicked,
   )
 }
@@ -81,11 +79,12 @@ fun ChampionDetailsScreen(championId: ChampionId) {
 fun ChampionDetailsScreen(
   state: ChampionDetailsState,
   skinsProvider: ChampionSkinProvider,
-  championColorCache: ChampionColorCache,
   onFavoritesClicked: () -> Unit,
 ) {
   val championId = state.championId
   val isLandscape = isLandscape()
+
+  val championColorCache = LocalChampionColorCache.current
 
   val header =
     @Composable {

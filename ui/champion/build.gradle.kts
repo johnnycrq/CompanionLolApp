@@ -12,8 +12,7 @@ dependencies {
   implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.io.lottie)
 
-  // the preview's fake ChampionColorCache implements a function taking a coil3.Image
-  debugImplementation(libs.io.coil)
+  implementation(libs.io.coil)
 
   testImplementation(project(":core:test-util"))
   testImplementation(libs.mockk)

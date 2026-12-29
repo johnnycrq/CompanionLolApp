@@ -29,5 +29,6 @@ dependencies {
   compileOnly(libs.androidx.compose.runtime.annotation)
 
   testImplementation(libs.junit)
+  debugImplementation(libs.io.coil)
 
 }
