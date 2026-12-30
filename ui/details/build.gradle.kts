@@ -1,6 +1,3 @@
-import org.gradle.kotlin.dsl.withType
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
 plugins {
   id("companion.android.library.ui")
   alias(libs.plugins.paparazzi)
@@ -18,5 +15,4 @@ dependencies {
 
   testImplementation(project(":core:test-util"))
   testImplementation(libs.junit)
-  testImplementation(libs.mockk)
 }

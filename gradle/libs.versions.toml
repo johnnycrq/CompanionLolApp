@@ -50,6 +50,7 @@ stability-analyzer = "0.16.0"
 
 commons-validator = "1.11.0"
 paparazzi = "2.0.0-alpha06"
+robolectric = "4.18.1"
 
 [libraries]
 
@@ -106,6 +107,7 @@ paparazzi = { module = "app.cash.paparazzi:paparazzi", version.ref = "paparazzi"
 #TESTING
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 
 io-sqldelight-sqlite = { module = "app.cash.sqldelight:sqlite-driver", version.ref = "io-sqldelight" }
 
