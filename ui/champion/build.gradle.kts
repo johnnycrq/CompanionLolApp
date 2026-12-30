@@ -15,5 +15,4 @@ dependencies {
   implementation(libs.io.coil)
 
   testImplementation(project(":core:test-util"))
-  testImplementation(libs.mockk)
 }

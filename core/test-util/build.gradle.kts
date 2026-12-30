@@ -20,4 +20,7 @@ dependencies {
   api(libs.androidx.compose.ui)
   implementation(project(":core:ui"))
   implementation(libs.androidx.compose.ui.tooling.preview)
+  implementation(libs.robolectric)
+  implementation(libs.androidx.compose.ui.test.junit4)
+  api(libs.mockk)
 }
