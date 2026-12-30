@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.rounded.Refresh
@@ -103,7 +105,7 @@ fun ChampionDetailsScreen(
 
   val content =
     @Composable {
-      Column(modifier = Modifier) {
+      Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
         if (state.champion != null && state.details != null) {
           Row {
             ChampionPartyType(
@@ -196,7 +198,11 @@ private fun ImageHeader(
           .padding(4.dp)
           .align(Alignment.TopStart),
       imageVector = if (isFavourite) Icons.Rounded.Star else Icons.Outlined.StarBorder,
-      contentDescription = null,
+      contentDescription =
+        stringResource(
+          if (isFavourite) R.string.champion_details_remove_favorite
+          else R.string.champion_details_add_favorite,
+        ),
       tint = iconTint,
     )
 
@@ -209,7 +215,7 @@ private fun ImageHeader(
           .padding(4.dp)
           .align(Alignment.TopEnd),
       imageVector = Icons.Rounded.Refresh,
-      contentDescription = null,
+      contentDescription = stringResource(R.string.champion_details_next_skin),
       tint = iconTint,
     )
 

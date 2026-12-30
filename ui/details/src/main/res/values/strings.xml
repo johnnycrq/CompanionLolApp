@@ -5,4 +5,7 @@
     <string name="champion_details_error_load">Cannot load the details data</string>
     <string name="champion_skin_prefix">Skin:</string>
     <string name="champion_skin_unavailable">[N/A]</string>
+    <string name="champion_details_add_favorite">Add to favorites</string>
+    <string name="champion_details_remove_favorite">Remove from favorites</string>
+    <string name="champion_details_next_skin">Show next skin</string>
 </resources>

@@ -5,6 +5,15 @@ plugins {
 
 android {
   namespace = "com.companion.lol.ui.details"
+
+  testOptions {
+    unitTests {
+      // Robolectric needs the merged resources to resolve stringResource()
+      isIncludeAndroidResources = true
+      // Robolectric and Paparazzi can't share a JVM, so every test class gets its own
+      all { it.forkEvery = 1 }
+    }
+  }
 }
 
 dependencies {
@@ -15,4 +24,7 @@ dependencies {
 
   testImplementation(project(":core:test-util"))
   testImplementation(libs.junit)
+  testImplementation(libs.robolectric)
+  testImplementation(libs.androidx.compose.ui.test.junit4)
+  debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

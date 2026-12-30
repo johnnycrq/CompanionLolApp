@@ -4,6 +4,7 @@
     <string name="champion_sort_favorites">Sort by Favorites</string>
     <string name="champion_sort_alphabetically">Sort Alphabetically</string>
     <string name="champion_clear_favorites">Clear Favorites</string>
+    <string name="champion_more_options">More options</string>
 
     <string name="sync_error_title">Teemo blinded the servers!</string>
     <string name="sync_error_description">We couldn\'t get the champion list. Maybe they are hiding in a brush? Try to find them again!</string>

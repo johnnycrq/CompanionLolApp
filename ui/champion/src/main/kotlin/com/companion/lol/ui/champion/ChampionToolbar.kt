@@ -94,7 +94,10 @@ fun ChampionToolbar(
       var expanded by remember { mutableStateOf(false) }
 
       IconButton(onClick = { expanded = true }) {
-        Icon(imageVector = Icons.Default.MoreVert, contentDescription = null)
+        Icon(
+          imageVector = Icons.Default.MoreVert,
+          contentDescription = stringResource(R.string.champion_more_options),
+        )
       }
 
       DropdownMenu(
